@@ -1,6 +1,8 @@
 package iuh.fit.phannguyenvu_jpa.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -28,7 +30,7 @@ public class Employee {
 
     @ManyToOne
     @JoinColumn(name = "dept_id")
-    @JsonBackReference
+    @JsonIgnoreProperties("employees")
     private Department department;
 
 }

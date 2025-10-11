@@ -18,9 +18,6 @@ public class EmployeeService {
         return employeeRepository.findAll();
     }
 
-    public List<Employee> findEmployeesByDepartment(Integer id) {
-        return employeeRepository.findEmployeesByDepartment(id);
-    }
 
     public Employee findEmpById(Integer id) {
         return employeeRepository.findById(id).orElse(null);
@@ -34,10 +31,27 @@ public class EmployeeService {
         return employeeRepository.findEmployeesWithSalaryGreaterThan(salary);
     }
 
+    public List<Employee> findEmployeesByDepartment(int deptId) {
+        return employeeRepository.findEmployeesByDepartment(deptId);
+    }
+
     public Employee saveEmployee(Employee employee) {
         return employeeRepository.save(employee);
     }
 
+    public Employee updateEmployee(int id, Employee employee) {
+        return employeeRepository.findById(id).map(emp -> {
+            emp.setName(employee.getName());
+            emp.setRole(employee.getRole());
+            emp.setSalary(employee.getSalary());
+            emp.setDepartment(employee.getDepartment());
+            return employeeRepository.save(emp);
+        }).orElse(null);
+    }
+
+    public void deleteEmployee(int id) {
+        employeeRepository.deleteById(id);
+    }
 
 
 }

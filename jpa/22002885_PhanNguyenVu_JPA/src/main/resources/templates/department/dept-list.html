@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Department List</title>
+</head>
+<body>
+<div class="bg-gray-100 min-h-screen flex flex-col items-center py-10">
+    <h1 class="text-3xl font-bold mb-6 text-blue-600">Department List</h1>
+
+    <div class="mb-6 flex space-x-2">
+        <form th:action="@{/departments}" method="get" class="flex space-x-2">
+            <input name="name" type="text" placeholder="Enter department name..."
+                   class="border rounded-lg px-4 py-2 w-64 focus:ring-2 focus:ring-blue-400 focus:outline-none">
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Search</button>
+        </form>
+        <a th:href="@{/employees}" class="bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500">Employees
+            List</a>
+        <a th:href="@{/departments/add}" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">Add</a>
+    </div>
+
+
+    <div class="w-4/5 bg-white rounded-2xl shadow p-6">
+        <table class="table-auto w-full border-collapse">
+            <thead>
+            <tr class="bg-blue-500 text-white">
+                <th class="p-3 border">ID</th>
+                <th class="p-3 border">Name</th>
+                <th class="p-3 border">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="dept : ${departments}" class="hover:bg-gray-100">
+                <td class="p-3 border text-center" th:text="${dept.id}"></td>
+                <td class="p-3 border text-center" th:text="${dept.name}"></td>
+
+                <td class="p-3 border flex justify-center gap-5">
+                    <a th:href="@{'/departments/edit/' + ${dept.id}}"
+                       class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-1 px-3 rounded">Edit</a>
+
+                    <form th:action="@{'/departments/delete/' + ${dept.id}}" method="post"
+                          onsubmit="return confirm('co chac muon xoa department?')">
+                        <input type="hidden" name="_method" value="delete"/>
+                        <button type="submit"
+                                class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-3 rounded">
+                            Delete
+                        </button>
+                    </form>
+
+                    <a th:href="@{'/departments/' + ${dept.id}+'/employees'}"
+                       class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-3 rounded">Employees</a>
+
+
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(departments)}">
+                <td colspan="3" class="p-3 border text-gray-500 text-center">No departments found</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

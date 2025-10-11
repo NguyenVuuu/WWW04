@@ -10,8 +10,6 @@ import java.util.List;
 
 @Repository
 public interface DepartmentRepository extends JpaRepository<Department, Integer> {
-    @Query("SELECT d FROM Department d WHERE d.name = :name")
-    List<Department> findByDeptName(@Param("name") String name);
-
-
+    @Query("SELECT d FROM Department d WHERE d.name LIKE CONCAT('%',:dept_name,'%')")
+    List<Department> findByDeptName(@Param("dept_name") String name);
 }

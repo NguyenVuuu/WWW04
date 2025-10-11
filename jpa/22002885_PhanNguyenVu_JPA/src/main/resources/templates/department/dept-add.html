@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Add Department</title>
+</head>
+<body>
+<div class="bg-gray-100 min-h-screen flex flex-col items-center py-10">
+    <h1 class="text-3xl font-bold mb-6 text-green-600">Add Department</h1>
+
+    <form th:action="@{/departments/save}" th:object="${department}" method="post"
+          class="bg-white p-6 rounded shadow w-96">
+
+        <label class="block mb-2 font-semibold">Department Name:</label>
+        <input th:field="*{name}" name="name" type="text" class="border p-2 w-full mb-3 rounded">
+
+
+        <div class="flex justify-end space-x-3">
+            <a th:href="@{/departments}" class="bg-gray-400 px-4 py-2 rounded text-white">Cancel</a>
+            <button type="submit" class="bg-blue-500 px-4 py-2 rounded text-white">Save</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
